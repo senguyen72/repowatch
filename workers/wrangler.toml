@@ -1,0 +1,17 @@
+# Cloudflare Worker: repowatch (Zyrelyx sprint 01-07/12/2026)
+# Day-2 (05/12): GitHub polling (releases + advisories, ETag), KV watchlist,
+# digest, LLM explain with heuristic fallback, hourly cron.
+# UI is served inline from src/ui.ts (no Static Assets binding), so the
+# deploy is a single-module bundle.
+# No secrets in this repo: the GitHub PAT lives only in `wrangler secret`
+# (GITHUB_TOKEN), OpenRouter key only in `wrangler secret` (OPENROUTER_API_KEY).
+name = "repowatch"
+main = "src/index.ts"
+compatibility_date = "2025-11-01"
+
+[[kv_namespaces]]
+binding = "REPOWATCH_KV"
+id = "7d7587057c954e599ba9909e08ca93fc"
+
+[triggers]
+crons = ["0 * * * *"]
